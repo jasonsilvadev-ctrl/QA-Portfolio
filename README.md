@@ -1,6 +1,6 @@
 # QA Portfolio
 
-Portfólio de Quality Assurance com foco em automação de testes end-to-end. Este repositório reúne projetos que demonstram a criação de casos de teste, a automação com Cypress e a validação de regras de negócio em aplicações web.
+Portfólio de Quality Assurance com foco em automação de testes end-to-end. Este repositório reúne projetos que demonstram a criação de casos de teste, a automação com Cypress e Playwright e a validação de regras de negócio em aplicações web.
 
 ---
 
@@ -25,6 +25,26 @@ Suíte de testes end-to-end com **Cypress** para o formulário de contato da apl
 
 **Stack:** JavaScript · Cypress 16 · Node.js
 
+### [Playwright-Automation](Playwright-Automation/)
+
+Suíte de testes end-to-end com **Playwright** para os fluxos de contato, cadastro e catálogo da aplicação *Hub de Leitura*.
+
+**O que é validado**
+
+- **Contato:** preenchimento e envio do formulário, com confirmação da mensagem de sucesso
+- **Cadastro:** criação de conta com dados gerados, redirecionamento para o dashboard e nome do usuário exibido
+- **Catálogo:** exibição do acervo, adição de um ou mais livros à cesta (com conferência do contador) e acesso à página de detalhes do primeiro e do último livro
+
+**Destaques técnicos**
+
+- `baseURL` configurável pela variável `BASE_URL`, para rodar os mesmos testes em outros ambientes
+- Dados de teste gerados com **Faker** (`pt_BR`), evitando colisão de e-mails entre execuções
+- Localizadores por papel e nome acessível (`getByRole`), que acompanham o que o usuário vê na tela
+- Asserções com espera automática (`toHaveValue`, `toHaveURL`, `toContainText`), sem pausas fixas
+- Execução no Google Chrome instalado (`channel: 'chrome'`), com o Playwright fixado em uma versão estável
+
+**Stack:** JavaScript · Playwright 1.64 · Faker · Node.js
+
 ---
 
 ## Como executar
@@ -34,7 +54,7 @@ Suíte de testes end-to-end com **Cypress** para o formulário de contato da apl
 - [Node.js](https://nodejs.org/) (versão LTS)
 - A aplicação *Hub de Leitura* em execução em `http://localhost:3000`
 
-### Passos
+### Cypress
 
 ```bash
 cd Cypress-Automation
@@ -47,19 +67,47 @@ npx cypress run
 npx cypress open
 ```
 
+### Playwright
+
+```bash
+cd Playwright-Automation
+npm install
+
+# Executa a suíte no terminal
+npx playwright test
+
+# Abre o modo UI, com a linha do tempo de cada passo
+npx playwright test --ui
+
+# Abre o relatório HTML da última execução
+npx playwright show-report
+
+# Roda contra outro ambiente
+BASE_URL=https://outro-endereco.com npx playwright test
+```
+
+Os testes rodam no Google Chrome, que precisa estar instalado na máquina.
+
 ---
 
 ## Estrutura
 
 ```
 QA-Portfolio/
-└── Cypress-Automation/
-    ├── cypress/
-    │   ├── e2e/
-    │   │   └── HubDeLeitura.cy.js   # Testes do formulário de contato
-    │   ├── fixtures/
-    │   └── support/                 # Comandos e configurações globais
-    ├── cypress.config.js            # baseUrl e configuração do Cypress
+├── Cypress-Automation/
+│   ├── cypress/
+│   │   ├── e2e/
+│   │   │   └── HubDeLeitura.cy.js   # Testes do formulário de contato
+│   │   ├── fixtures/
+│   │   └── support/                 # Comandos e configurações globais
+│   ├── cypress.config.js            # baseUrl e configuração do Cypress
+│   └── package.json
+└── Playwright-Automation/
+    ├── tests/
+    │   ├── Contato.spec.js          # Formulário de contato
+    │   ├── Cadastro.spec.js         # Criação de conta
+    │   └── Catalogo.spec.js         # Catálogo e cesta de livros
+    ├── playwright.config.js         # baseURL, navegador e relatório
     └── package.json
 ```
 
@@ -69,7 +117,8 @@ QA-Portfolio/
 
 - Incluir validação de formato de e-mail na aplicação e reativar o teste pendente
 - Adicionar scripts `cy:open` e `cy:run` no `package.json`
-- Integrar a execução da suíte a um pipeline de CI (GitHub Actions)
+- Integrar a execução das suítes a um pipeline de CI (GitHub Actions)
+- Adicionar ao Playwright cenários negativos de cadastro (termos não aceitos, senhas diferentes)
 
 ---
 
