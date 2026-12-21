@@ -15,7 +15,7 @@ describe("Funcionalidade: Cadastro no Hub de Leitura", () => {
     cy.get('#register-btn').click();
     cy.contains('Seu Portal do Conhecimento').should('be.visible');
   });
-  it("Deve fazer o cadastro usando o faker", () => {
+  it("Deve fazer o cadastro com e-mail dinâmico", () => {
     cy.get('#name').type("Lucas");
     cy.get("#email").type(`${Date.now()}@teste.com`);
     cy.get('#phone').type("11999999999");
