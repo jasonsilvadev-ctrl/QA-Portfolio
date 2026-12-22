@@ -1,0 +1,86 @@
+[
+  {
+    "titulo": "1984",
+    "autor": "George Orwell",
+    "categoria": "Ficção",
+    "quantidade": 4,
+    "descricao": "1984 é um romance distópico que descreve um regime totalitário liderado pelo Grande Irmão. A história acompanha Winston Smith em sua luta contra a opressão e o controle do pensamento, levantando questões sobre liberdade e vigilância."
+  },
+  {
+    "titulo": "A Arte da Guerra",
+    "autor": "Sun Tzu",
+    "categoria": "Estratégia",
+    "quantidade": 6,
+    "descricao": "A Arte da Guerra é um tratado militar chinês com ensinamentos sobre táticas, estratégias e inteligência. Seus princípios são aplicados não apenas em guerras, mas também em negócios, política e vida pessoal."
+  },
+  {
+    "titulo": "A Divina Comédia",
+    "autor": "Dante Alighieri",
+    "categoria": "Poesia",
+    "quantidade": 3,
+    "descricao": "Dante viaja por Inferno, Purgatório e Paraíso, guiado por Virgílio e Beatriz, em uma das mais grandiosas obras da literatura mundial, repleta de alegorias e simbolismos."
+  },
+  {
+    "titulo": "A Menina que Roubava Livros",
+    "autor": "Markus Zusak",
+    "categoria": "Ficção",
+    "quantidade": 7,
+    "descricao": "Durante a Segunda Guerra Mundial, Liesel encontra refúgio nos livros, enquanto a Morte narra sua história. Uma comovente homenagem ao poder das palavras e da literatura."
+  },
+  {
+    "titulo": "A Metamorfose",
+    "autor": "Franz Kafka",
+    "categoria": "Ficção",
+    "quantidade": 5,
+    "descricao": "Gregor Samsa acorda transformado em um inseto gigante, e a história aborda temas como alienação, rejeição e identidade em uma narrativa surreal e simbólica."
+  },
+  {
+    "titulo": "A Revolução dos Bichos",
+    "autor": "George Orwell",
+    "categoria": "Ficção",
+    "quantidade": 3,
+    "descricao": "Uma alegoria sobre o poder e a corrupção, A Revolução dos Bichos mostra como os ideais de uma revolução podem ser distorcidos. Os animais de uma fazenda tomam o controle, apenas para descobrir que a tirania pode mudar de forma."
+  },
+  {
+    "titulo": "Cem Anos de Solidão",
+    "autor": "Gabriel García Márquez",
+    "categoria": "Realismo Mágico",
+    "quantidade": 6,
+    "descricao": "A saga da família Buendía em Macondo é uma narrativa envolvente que mistura realidade e fantasia. Obra-prima do realismo mágico e um marco da literatura latino-americana."
+  },
+  {
+    "titulo": "Dom Casmurro",
+    "autor": "Machado de Assis",
+    "categoria": "Ficção Clássica",
+    "quantidade": 4,
+    "descricao": "Dom Casmurro é um dos mais importantes romances da literatura brasileira, narrado em primeira pessoa por Bentinho, que busca justificar seu ciúme e a suposta traição de Capitu. A obra explora temas como memória, dúvida e manipulação."
+  },
+  {
+    "titulo": "Dom Quixote",
+    "autor": "Miguel de Cervantes",
+    "categoria": "Romance",
+    "quantidade": 6,
+    "descricao": "Dom Quixote e Sancho Pança vivem aventuras hilárias e filosóficas na busca por justiça e cavalheirismo. Um marco da literatura ocidental, repleto de crítica social."
+  },
+  {
+    "titulo": "Harry Potter e a Pedra Filosofal",
+    "autor": "J.K. Rowling",
+    "categoria": "Fantasia",
+    "quantidade": 9,
+    "descricao": "O primeiro livro da saga Harry Potter apresenta o jovem bruxo que descobre seu passado mágico e embarca em aventuras na Escola de Magia de Hogwarts. Um clássico moderno da literatura infantojuvenil."
+  },
+  {
+    "titulo": "Hub de Leitura",
+    "autor": "Autor Exemplo",
+    "categoria": "Geral",
+    "quantidade": 1,
+    "descricao": "Livro de exemplo para demonstração do sistema Hub de Leitura. Contém informações básicas para testes e validação da aplicação."
+  },
+  {
+    "titulo": "O Alquimista",
+    "autor": "Paulo Coelho",
+    "categoria": "Ficção",
+    "quantidade": 8,
+    "descricao": "O Alquimista narra a jornada espiritual de Santiago, um jovem pastor que parte em busca de um tesouro. A obra aborda temas como destino, sonhos e propósito de vida, tornando-se um fenômeno mundial."
+  }
+]

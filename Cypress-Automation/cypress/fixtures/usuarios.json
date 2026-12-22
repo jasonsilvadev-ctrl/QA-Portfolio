@@ -1,0 +1,19 @@
+{
+  "admin": {
+    "email": "admin@biblioteca.com",
+    "senha": "admin123"
+  },
+  "senhaInvalida": {
+    "email": "admin@biblioteca.com",
+    "senha": "senhaErrada"
+  },
+  "emailInexistente": {
+    "email": "naoexiste@biblioteca.com",
+    "senha": "admin123"
+  },
+  "cadastro": {
+    "nome": "Lucas",
+    "telefone": "11999999999",
+    "senha": "Teste@123"
+  }
+}
