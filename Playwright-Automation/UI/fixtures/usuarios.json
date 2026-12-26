@@ -1,0 +1,8 @@
+{
+  "cadastro": {
+    "nome": "Usuário Fixture",
+    "email": "fixture@teste.com",
+    "telefone": "11999999999",
+    "senha": "@Teste123a"
+  }
+}

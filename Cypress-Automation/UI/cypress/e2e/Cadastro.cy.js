@@ -1,8 +1,9 @@
 const { faker } = require("@faker-js/faker");
-
+import cadastroPage from "../support/pages/cadastroPage";
 describe("Funcionalidade: Cadastro no Hub de Leitura", () => {
   beforeEach(() => {
-    cy.visit("register.html");
+    //cy.visit("register.html");
+    cadastroPage.visitarPaginaCadastro();
   });
   it("Deve fazer o cadastro com sucessos", () => {
     cy.get("#name").type("Lucas");
@@ -42,5 +43,14 @@ describe("Funcionalidade: Cadastro no Hub de Leitura", () => {
   });
   it("Deve fazer cadastro com comando customizados", () => {
     cy.cadastro("Teste", '@123456"');
+  });
+  it.only("Deve fazer cadastro com sucesso usando page object", () => {
+    cadastroPage.preencherCadastro(
+      "Lucas",
+      `${Date.now()}@teste.com`,
+      "11999999999",
+      "@123456"
+    );
+    cy.contains("Seu Portal do Conhecimento").should("be.visible");
   });
 });
