@@ -1,7 +1,8 @@
 // @ts-check
 import { test, expect } from '@playwright/test';
 import { fakerPT_BR as faker } from '@faker-js/faker';
-
+import { cadastro } from '../support/cadastro.js';
+import usuarios from '../fixtures/usuarios.json' with { type: 'json' };
 test.describe('Funcionalidade: Cadastro no Hub de Leitura', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/register.html');
@@ -24,5 +25,12 @@ test.describe('Funcionalidade: Cadastro no Hub de Leitura', () => {
 
     await expect(page).toHaveURL(/dashboard\.html/);
     await expect(page.locator('#user-name')).toContainText(nome);
+  });
+  test('Deve fazer o cadastro com fixture', async ({ page }) => {
+    const { nome, email, telefone, senha } = usuarios.cadastro;
+    // e-mail único a cada execução, para não falhar por usuário já cadastrado
+    const emailUnico = email.replace('@', `+${Date.now()}@`);
+
+    await cadastro(page, nome, emailUnico, telefone, senha);
   });
 });
