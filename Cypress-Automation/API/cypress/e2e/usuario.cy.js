@@ -1,7 +1,19 @@
 /// <reference types="cypress"/>
-let token =
-  "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhZG1pbkBiaWJsaW90ZWNhLmNvbSIsImlzQWRtaW4iOnRydWUsImlhdCI6MTc5ODIyNTI3MCwiZXhwIjoxNzk4MjU0MDcwfQ.QDL0BcU0Y_n1HghGpzCwNbmQ1Uh9w8d_FbaZdF8DcK4";
+let token;
+
 describe("Teste de API - Gestão de usuários", () => {
+  before(() => {
+    cy.fixture("usuarios").then(({ admin }) => {
+      cy.request("POST", "/api/login", {
+        email: admin.email,
+        password: admin.password,
+      }).then((response) => {
+        expect(response.status).to.equal(200);
+        token = response.body.token; // já vem com "Bearer "
+      });
+    });
+  });
+
   it("Deve listar usuários com sucesso", () => {
     cy.api({
       method: "GET",
@@ -38,18 +50,20 @@ describe("Teste de API - Gestão de usuários", () => {
       expect(response.body).to.have.property("email");
     });
   });
-  it('Deve listar usuário usando parametros', () => {
+  it("Deve listar usuários usando parâmetros", () => {
+    const busca = "admin@biblioteca.com";
+
     cy.api({
-        method:"GET",
-        url:"/api/users/2",
-        headers: { Authorization: token },
-        qs:{
-            page:1,
-            limit:20,
-            search:"Usuário"
-        }
-    }).should(response =>{
-        expect(response.status).to.equal(200);
-    })
+      method: "GET",
+      url: "/api/users",
+      headers: { Authorization: token },
+      qs: { page: 1, limit: 5, search: busca },
+    }).should((response) => {
+      expect(response.status).to.equal(200);
+      expect(response.body.pagination.currentPage).to.equal(1);
+      expect(response.body.pagination.limit).to.equal(5);
+      expect(response.body.users).to.have.length(1);
+      expect(response.body.users[0].email).to.equal(busca);
+    });
   });
 });

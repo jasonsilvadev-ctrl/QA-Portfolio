@@ -57,20 +57,22 @@ Suíte de testes end-to-end com **Playwright** para os fluxos de contato, cadast
 ### Cypress
 
 ```bash
-cd Cypress-Automation
+# Testes de interface
+cd Cypress-Automation/UI
 npm install
+npx cypress run     # modo headless (terminal)
+npx cypress open    # interface interativa
 
-# Executa a suíte em modo headless (terminal)
+# Testes de API (a partir da raiz do repositório)
+cd Cypress-Automation/API
+npm install
 npx cypress run
-
-# Abre a interface interativa do Cypress
-npx cypress open
 ```
 
-### Playwright
+### Playwright: interface
 
 ```bash
-cd Playwright-Automation
+cd Playwright-Automation/UI
 npm install
 
 # Executa a suíte no terminal
@@ -86,7 +88,22 @@ npx playwright show-report
 BASE_URL=https://outro-endereco.com npx playwright test
 ```
 
-Os testes rodam no Google Chrome, que precisa estar instalado na máquina.
+### Playwright: API
+
+Antes de rodar, crie o arquivo `Playwright-Automation/API/.env` com as credenciais de um usuário administrador:
+
+```
+API_USER=email-do-administrador
+API_PASSWORD=senha-do-administrador
+```
+
+```bash
+cd Playwright-Automation/API
+npm install
+npx playwright test
+```
+
+Os testes de interface do Playwright rodam no Google Chrome, que precisa estar instalado na máquina.
 
 ---
 
@@ -95,20 +112,28 @@ Os testes rodam no Google Chrome, que precisa estar instalado na máquina.
 ```
 QA-Portfolio/
 ├── Cypress-Automation/
-│   ├── cypress/
-│   │   ├── e2e/
-│   │   │   └── HubDeLeitura.cy.js   # Testes do formulário de contato
-│   │   ├── fixtures/
-│   │   └── support/                 # Comandos e configurações globais
-│   ├── cypress.config.js            # baseUrl e configuração do Cypress
-│   └── package.json
+│   ├── API/
+│   │   ├── cypress/
+│   │   │   ├── e2e/                 # Livros e usuários
+│   │   │   ├── fixtures/
+│   │   │   └── support/
+│   │   └── cypress.config.js
+│   └── UI/
+│       ├── cypress/
+│       │   ├── e2e/                 # Cadastro, login, contato, catálogo e busca
+│       │   ├── fixtures/            # Massa de dados
+│       │   └── support/             # Comandos customizados e page objects
+│       └── cypress.config.js
 └── Playwright-Automation/
-    ├── tests/
-    │   ├── Contato.spec.js          # Formulário de contato
-    │   ├── Cadastro.spec.js         # Criação de conta
-    │   └── Catalogo.spec.js         # Catálogo e cesta de livros
-    ├── playwright.config.js         # baseURL, navegador e relatório
-    └── package.json
+    ├── API/
+    │   ├── tests/                   # Gestão de usuários
+    │   └── playwright.config.js
+    └── UI/
+        ├── tests/                   # Cadastro, login, contato, catálogo e busca
+        ├── fixtures/                # Massa de dados
+        ├── pages/                   # Page objects
+        ├── support/                 # Funções reutilizáveis
+        └── playwright.config.js
 ```
 
 ---

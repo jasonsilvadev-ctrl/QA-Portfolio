@@ -7,7 +7,7 @@ describe("Funcionalidade: Cadastro no Hub de Leitura", () => {
   });
   it("Deve fazer o cadastro com sucessos", () => {
     cy.get("#name").type("Lucas");
-    cy.get("#email").type("teste1@teste.com");
+    cy.get("#email").type(`teste1+${Date.now()}@teste.com`);
     cy.get("#phone").type("11999999999");
     cy.get("#password").type("@123456");
     cy.get("#confirm-password").type("@123456");
@@ -44,7 +44,7 @@ describe("Funcionalidade: Cadastro no Hub de Leitura", () => {
   it("Deve fazer cadastro com comando customizados", () => {
     cy.cadastro("Teste", '@123456"');
   });
-  it.only("Deve fazer cadastro com sucesso usando page object", () => {
+  it("Deve fazer cadastro com sucesso usando page object", () => {
     cadastroPage.preencherCadastro(
       "Lucas",
       `${Date.now()}@teste.com`,
