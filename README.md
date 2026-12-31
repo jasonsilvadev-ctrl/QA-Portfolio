@@ -59,6 +59,7 @@ Suíte de testes end-to-end com **Playwright** para os fluxos de contato, cadast
 | Performance com K6 | [Teste-Performance-K6](https://github.com/jasonsilvadev-ctrl/Teste-Performance-K6) |
 | Mobile Android com Appium | [Teste-mobile-Android](https://github.com/jasonsilvadev-ctrl/Teste-mobile-Android) |
 | Testes de unidade com Jest | [exercicio-js](https://github.com/jasonsilvadev-ctrl/exercicio-js) |
+| Testes com IA: cenários e automação | [Testes-com-IA](Testes-com-IA/) |
 
 ---
 

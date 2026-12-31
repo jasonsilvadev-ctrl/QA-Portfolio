@@ -1,0 +1,11 @@
+{
+  "name": "testes-com-ia",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "cypress run"
+  },
+  "devDependencies": {
+    "cypress": "^16.6.0"
+  }
+}
