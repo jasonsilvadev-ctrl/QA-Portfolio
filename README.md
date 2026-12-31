@@ -122,6 +122,9 @@ QA-Portfolio/
 │   │   └── support/                 # Comandos e configurações globais
 │   ├── cypress.config.js            # baseUrl e configuração do Cypress
 │   └── package.json
+├── Testes-com-IA/
+│   ├── cenarios/                    # Cenários humanos, da IA e comparação
+│   └── cypress/e2e/Reserva.cy.js    # Testes da reserva de livros
 └── Playwright-Automation/
     ├── tests/
     │   ├── Contato.spec.js          # Formulário de contato
@@ -137,7 +140,7 @@ QA-Portfolio/
 
 - Incluir validação de formato de e-mail na aplicação e reativar o teste pendente
 - Adicionar scripts `cy:open` e `cy:run` no `package.json`
-- Integrar a execução das suítes a um pipeline de CI (GitHub Actions)
+- Integrar a suíte de Cypress ao GitHub Actions, como já acontece com a de Playwright
 - Adicionar ao Playwright cenários negativos de cadastro (termos não aceitos, senhas diferentes)
 
 ---
