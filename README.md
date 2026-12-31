@@ -45,6 +45,20 @@ Suíte de testes end-to-end com **Playwright** para os fluxos de contato, cadast
 
 **Stack:** JavaScript · Playwright 1.64 · Faker · Node.js
 
+### Outros projetos
+
+| Tema | Repositório |
+|---|---|
+| Automação de UI e API com Cypress | [HUB-DE-LEITURA](https://github.com/jasonsilvadev-ctrl/HUB-DE-LEITURA) |
+| Collection de API no Postman | [Hub-de-Leitura-Collection-Postman](https://github.com/jasonsilvadev-ctrl/Hub-de-Leitura-Collection-Postman) |
+| Docker | [docker-gms](https://github.com/jasonsilvadev-ctrl/docker-gms) |
+| Cypress avançado: Intercept e App Actions | [teste-cy-base](https://github.com/jasonsilvadev-ctrl/teste-cy-base) |
+| BDD com Cucumber | [cucumber-cypress-exemplo](https://github.com/jasonsilvadev-ctrl/cucumber-cypress-exemplo) |
+| Performance com JMeter | [TestePerformance](https://github.com/jasonsilvadev-ctrl/TestePerformance) |
+| Performance com K6 | [Teste-Performance-K6](https://github.com/jasonsilvadev-ctrl/Teste-Performance-K6) |
+| Mobile Android com Appium | [Teste-mobile-Android](https://github.com/jasonsilvadev-ctrl/Teste-mobile-Android) |
+| Testes de unidade com Jest | [exercicio-js](https://github.com/jasonsilvadev-ctrl/exercicio-js) |
+
 ---
 
 ## Como executar
@@ -97,7 +111,11 @@ QA-Portfolio/
 ├── Cypress-Automation/
 │   ├── cypress/
 │   │   ├── e2e/
-│   │   │   └── HubDeLeitura.cy.js   # Testes do formulário de contato
+│   │   │   ├── Cadastro.cy.js
+│   │   │   ├── Catalogo.cy.js
+│   │   │   ├── Catalogo-Busca.cy.js
+│   │   │   ├── Contato.cy.js
+│   │   │   └── Login.cy.js
 │   │   ├── fixtures/
 │   │   └── support/                 # Comandos e configurações globais
 │   ├── cypress.config.js            # baseUrl e configuração do Cypress
