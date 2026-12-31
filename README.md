@@ -51,6 +51,7 @@ Suíte de testes end-to-end com **Playwright** para os fluxos de contato, cadast
 |---|---|
 | Automação de UI e API com Cypress | [HUB-DE-LEITURA](https://github.com/jasonsilvadev-ctrl/HUB-DE-LEITURA) |
 | Collection de API no Postman | [Hub-de-Leitura-Collection-Postman](https://github.com/jasonsilvadev-ctrl/Hub-de-Leitura-Collection-Postman) |
+| CI/CD com GitHub Actions | [ci-cd-teste-exemplo](https://github.com/jasonsilvadev-ctrl/ci-cd-teste-exemplo) |
 | Docker | [docker-gms](https://github.com/jasonsilvadev-ctrl/docker-gms) |
 | Cypress avançado: Intercept e App Actions | [teste-cy-base](https://github.com/jasonsilvadev-ctrl/teste-cy-base) |
 | BDD com Cucumber | [cucumber-cypress-exemplo](https://github.com/jasonsilvadev-ctrl/cucumber-cypress-exemplo) |
