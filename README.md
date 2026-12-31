@@ -8,22 +8,26 @@ Portfólio de Quality Assurance com foco em automação de testes end-to-end. Es
 
 ### [Cypress-Automation](Cypress-Automation/)
 
-Suíte de testes end-to-end com **Cypress** para o formulário de contato da aplicação *Hub de Leitura*.
+Suíte de testes end-to-end com **Cypress** para os fluxos de contato, cadastro, login e catálogo da aplicação *Hub de Leitura*.
 
 **O que é validado**
 
-- Envio bem-sucedido de um formulário de contato preenchido corretamente
-- Mensagens de erro exibidas quando campos obrigatórios não são preenchidos (nome, e-mail, assunto e mensagem)
-- Mensagens exibidas pela interface, conferidas com o texto real da aplicação
+- **Contato:** envio do formulário com sucesso e mensagens de erro quando falta nome, e-mail, assunto ou mensagem
+- **Cadastro:** criação de conta, redirecionamento para o dashboard e nome do usuário exibido
+- **Login:** entrada com usuário válido e redirecionamento para o dashboard
+- **Catálogo:** exibição do acervo e adição de um livro à cesta, com conferência do contador
+- **Busca:** livros encontrados pelo título e mensagem quando o livro não existe
 
 **Destaques técnicos**
 
 - Configuração de `baseUrl` no `cypress.config.js`, para que os testes usem caminhos relativos
 - Uso de `beforeEach` para isolar o estado de cada cenário
-- Seletores por atributo `name` e `id`, mais estáveis que seletores de classe CSS
+- Comandos customizados para login e cadastro
+- Dados de teste com **Faker** e fixtures
+- Seletores por atributo `name` e `id` nos formulários, mais estáveis que seletores de classe CSS
 - Caso sem validação de formato de e-mail marcado como pendente (`it.skip`), com justificativa documentada no código
 
-**Stack:** JavaScript · Cypress 16 · Node.js
+**Stack:** JavaScript · Cypress 16 · Faker · Node.js
 
 ### [Playwright-Automation](Playwright-Automation/)
 
