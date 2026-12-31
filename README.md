@@ -169,4 +169,6 @@ QA-Portfolio/
 Quer conversar sobre o trabalho ou sobre oportunidades em QA?
 Fale comigo pelo [meu perfil no GitHub](https://github.com/jasonsilvadev-ctrl).
 
+Usei IA para organizar os READMEs e no projeto 9, onde indico o que foi feito por ela.
+
 </div>
