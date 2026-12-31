@@ -4,7 +4,7 @@
 
 **Jason Alves da Silva**
 
-Projetos de testes de interface, API, performance, mobile e unidade, com CI/CD, Docker e IA.
+Projetos para o meu portfólio de QA.
 
 [![Playwright Tests](https://github.com/jasonsilvadev-ctrl/QA-Portfolio/actions/workflows/playwright.yml/badge.svg)](https://github.com/jasonsilvadev-ctrl/QA-Portfolio/actions/workflows/playwright.yml)
 
@@ -12,7 +12,6 @@ Projetos de testes de interface, API, performance, mobile e unidade, com CI/CD, 
 ![Cypress](https://img.shields.io/badge/Cypress-17202C?logo=cypress&logoColor=white)
 ![Playwright](https://img.shields.io/badge/Playwright-2EAD33)
 ![Postman](https://img.shields.io/badge/Postman-FF6C37?logo=postman&logoColor=white)
-![Cucumber](https://img.shields.io/badge/Cucumber-23D96C?logo=cucumber&logoColor=white)
 ![Jest](https://img.shields.io/badge/Jest-C21325?logo=jest&logoColor=white)
 ![JMeter](https://img.shields.io/badge/JMeter-D22128?logo=apachejmeter&logoColor=white)
 ![K6](https://img.shields.io/badge/K6-7D64FF?logo=k6&logoColor=white)
@@ -34,7 +33,7 @@ Projetos de testes de interface, API, performance, mobile e unidade, com CI/CD, 
 | 2 | Testes de API | [HUB-DE-LEITURA](https://github.com/jasonsilvadev-ctrl/HUB-DE-LEITURA) · [Collection do Postman](https://github.com/jasonsilvadev-ctrl/Hub-de-Leitura-Collection-Postman) | Cypress, Postman |
 | 3 | CI/CD | [ci-cd-teste-exemplo](https://github.com/jasonsilvadev-ctrl/ci-cd-teste-exemplo) | GitHub Actions, Jenkins, Allure |
 | 4 | Containers | [docker-gms](https://github.com/jasonsilvadev-ctrl/docker-gms) | Docker Compose, Cypress |
-| 5 | Automação avançada e BDD | [teste-cy-base](https://github.com/jasonsilvadev-ctrl/teste-cy-base) · [cucumber-cypress-exemplo](https://github.com/jasonsilvadev-ctrl/cucumber-cypress-exemplo) | Cypress, Cucumber |
+| 5 | Cypress avançado: Intercept e App Actions | [teste-cy-base](https://github.com/jasonsilvadev-ctrl/teste-cy-base) | Cypress |
 | 6 | Performance | [TestePerformance](https://github.com/jasonsilvadev-ctrl/TestePerformance) · [Teste-Performance-K6](https://github.com/jasonsilvadev-ctrl/Teste-Performance-K6) | JMeter, K6 |
 | 7 | Mobile Android | [Teste-mobile-Android](https://github.com/jasonsilvadev-ctrl/Teste-mobile-Android) | Appium, WebdriverIO |
 | 8 | Testes de unidade | [exercicio-js](https://github.com/jasonsilvadev-ctrl/exercicio-js) | Jest |
@@ -46,6 +45,10 @@ Este repositório também tem duas suítes para a aplicação *Hub de Leitura*: 
 
 ## Destaques
 
+Testei a interface do *Hub de Leitura*. O mais difícil foi a parte de API: fazer login e usar o token nas outras chamadas.
+
+O projeto de que tenho mais orgulho é o de [testes de API](https://github.com/jasonsilvadev-ctrl/HUB-DE-LEITURA), porque foi o mais difícil.
+
 ### [Cypress-Automation](Cypress-Automation/)
 
 | Fluxo | O que é validado |
@@ -56,8 +59,6 @@ Este repositório também tem duas suítes para a aplicação *Hub de Leitura*: 
 | **Catálogo** | Exibição do acervo e adição de um livro à cesta, com conferência do contador |
 | **Busca** | Livros encontrados pelo título e mensagem quando o livro não existe |
 
-**Técnicas:** comandos customizados, fixtures, dados com Faker, `baseUrl` e `beforeEach` para isolar cada cenário. O caso sem validação de formato de e-mail está pendente (`it.skip`), com a justificativa no código.
-
 ### [Playwright-Automation](Playwright-Automation/)
 
 | Fluxo | O que é validado |
@@ -65,8 +66,6 @@ Este repositório também tem duas suítes para a aplicação *Hub de Leitura*: 
 | **Contato** | Preenchimento e envio do formulário, com mensagem de sucesso |
 | **Cadastro** | Conta criada com dados gerados, redirecionamento e nome do usuário exibido |
 | **Catálogo** | Exibição do acervo, um ou mais livros na cesta e página de detalhes |
-
-**Técnicas:** localizadores por papel e nome acessível (`getByRole`), espera automática sem pausas fixas, dados com Faker (`pt_BR`) e `baseURL` configurável. A suíte roda no GitHub Actions.
 
 ### [Testes-com-IA](Testes-com-IA/)
 
