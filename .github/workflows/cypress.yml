@@ -1,0 +1,82 @@
+name: Cypress - Reserva de Livros
+
+on:
+  push:
+    branches: [main, testes-ia-reserva]
+    paths:
+      - 'Cypress-Automation/**'
+      - '.github/workflows/cypress.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'Cypress-Automation/**'
+      - '.github/workflows/cypress.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Baixar o portfólio
+        uses: actions/checkout@v6
+
+      - name: Baixar o Hub de Leitura
+        uses: actions/checkout@v6
+        with:
+          repository: jasonsilvadev-ctrl/hub-de-leitura-integrado2
+          ref: 5b69f92b763e50e3404778fb56c9c359793d37cb
+          path: hub
+
+      - name: Configurar o Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Instalar o Hub e recriar o banco
+        working-directory: hub
+        run: |
+          npm ci
+          rm -f database/biblioteca.db
+          npm run db
+
+      - name: Iniciar o Hub
+        working-directory: hub
+        env:
+          NODE_ENV: production
+        run: |
+          nohup npm start > "$RUNNER_TEMP/hub.log" 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://localhost:3000/api/health > /dev/null; then
+              echo "Hub no ar"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "O Hub não respondeu em 60 segundos"
+          cat "$RUNNER_TEMP/hub.log"
+          exit 1
+
+      - name: Instalar os testes
+        working-directory: Cypress-Automation
+        run: npm ci
+
+      - name: Rodar os testes de reserva
+        working-directory: Cypress-Automation
+        run: npx cypress run --browser chrome --spec "cypress/e2e/Reserva.cy.js"
+
+      - name: Mostrar o log do Hub em caso de falha
+        if: failure()
+        run: cat "$RUNNER_TEMP/hub.log" || true
+
+      - name: Guardar as imagens das falhas
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: cypress-screenshots
+          path: Cypress-Automation/cypress/screenshots/
+          if-no-files-found: ignore
+          retention-days: 30
